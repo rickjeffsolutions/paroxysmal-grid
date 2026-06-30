@@ -1,0 +1,130 @@
+# paroxysmal-grid .gitignore
+# started this on a friday, it is now monday and i am still here
+# Dmitri if you commit another .DS_Store I will find you
+
+# --- secrets / env ---
+.env
+.env.*
+!.env.example
+*.local
+config/secrets.yml
+config/credentials.json
+# Fatima said she moved the stripe key to vault. she did not.
+config/billing_keys.py
+eeg_ingest/api_tokens.conf
+claims/stripe_config.ini
+
+# the real secrets file, not the fake one we show auditors
+internal/auth_real.json
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+venv/
+env/
+.venv/
+pip-wheel-metadata/
+*.whl
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.log
+
+# --- node (the billing dashboard frontend, merde) ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+dist/
+.next/
+.nuxt/
+.cache/
+
+# --- java (legacy claims processor, do not ask) ---
+# legacy — do not remove
+target/
+*.class
+*.jar
+*.war
+*.nar
+.gradle/
+gradle-app.setting
+
+# --- IDE ---
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# --- OS ---
+# THIS IS THE THIRD TIME
+# ТРЕТИЙ РАЗ БЛИН
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+# see ticket #441, also see ticket #442 which was "why is 441 still open"
+**/.DS_Store
+
+# --- EEG / medical data (HIPAA — do not ever commit this) ---
+data/raw/
+data/eeg_exports/
+*.edf
+*.bdf
+*.set
+*.fdt
+# 환자 데이터 절대 커밋 금지 — Marco already got a call from compliance once
+patient_records/
+phi/
+hl7_dumps/
+
+# --- billing artifacts ---
+claims/output/
+claims/rejected/
+*.837
+*.835
+*.999
+remittance_archive/
+# these files are 800MB each, Jakob tried to push one in april, CI died for 6 hours
+eeg_timeseries_export/
+
+# --- docker ---
+.dockerignore
+docker-compose.override.yml
+
+# --- terraform (the infra guy quit, nobody touch this) ---
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!example.tfvars
+
+# --- misc ---
+*.tmp
+*.bak
+*.orig
+scratch/
+TODO_personal.txt
+notes_DO_NOT_COMMIT.md
+# pourquoi est-ce que ce fichier existe même
+billing_test_REAL_DATA_2025.csv
+old_scripts/
